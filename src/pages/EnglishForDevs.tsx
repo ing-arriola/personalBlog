@@ -331,14 +331,21 @@ const EnglishForDevs = () => {
     const previousTitle = document.title;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     const previousDescription = meta?.content ?? "";
-    document.title = "English for Devs | Jaime Arriola";
-    if (meta) {
-      meta.content =
-        "A 4-week live group for developers in El Salvador and Latin America. Free 15-minute level check. Intermediate (B1) speaking or higher. No job guarantee.";
-    }
+    const pageTitle = `${englishForDevs.programName} Bootcamp | ${englishForDevs.brandName}`;
+    const pageDescription = `${englishForDevs.brandName} · ${englishForDevs.programName} bootcamp. A 4-week live group for developers in El Salvador and Latin America. Free 15-minute level check. Intermediate (B1) speaking or higher. No job guarantee.`;
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
+    const previousOgTitle = ogTitle?.content ?? "";
+    const previousOgDescription = ogDescription?.content ?? "";
+    document.title = pageTitle;
+    if (meta) meta.content = pageDescription;
+    if (ogTitle) ogTitle.content = pageTitle;
+    if (ogDescription) ogDescription.content = pageDescription;
     return () => {
       document.title = previousTitle;
       if (meta) meta.content = previousDescription;
+      if (ogTitle) ogTitle.content = previousOgTitle;
+      if (ogDescription) ogDescription.content = previousOgDescription;
     };
   }, []);
 
@@ -439,7 +446,7 @@ const EnglishForDevs = () => {
         <p>
           A self-paced course leaves the speaking to you. A tutor is a private lesson. An AI app can
           drill a sentence, and this program does use voice prompts between sessions, but those
-          prompts do not replace the room. English for Devs is {englishForDevs.weekCount} live
+          prompts do not replace the room. {englishForDevs.brandName}'s {englishForDevs.programName} bootcamp is {englishForDevs.weekCount} live
           Saturdays with {englishForDevs.maxSeats} developers, breakout drills, and feedback from an
           instructor. {englishForDevs.noGuaranteeNote}
         </p>
@@ -471,8 +478,9 @@ const EnglishForDevs = () => {
               </span>
             </div>
 
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-primary">{englishForDevs.programName}</p>
+            <div className="space-y-1">
+              <p className="text-base font-semibold tracking-wide text-foreground">{englishForDevs.brandName}</p>
+              <p className="text-sm font-medium text-primary">{englishForDevs.programName} bootcamp</p>
               <p className="text-sm text-muted-foreground">{englishForDevs.tagline}</p>
             </div>
 
@@ -931,7 +939,11 @@ const EnglishForDevs = () => {
 
       <motion.section {...fadeUp} aria-labelledby="instructor-heading" className="border-t border-border">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <SectionHeading id="instructor-heading" eyebrow="Instructor" title="About Jaime" />
+          <SectionHeading id="instructor-heading" eyebrow={englishForDevs.brandName} title="About Jaime">
+            <p>
+              Instructor for the {englishForDevs.programName} bootcamp.
+            </p>
+          </SectionHeading>
           <div className="grid lg:grid-cols-5 gap-6 max-w-6xl">
             <div className="lg:col-span-2 h-full bg-card border border-border rounded-lg p-6">
               <div className="flex items-center gap-4">
@@ -944,7 +956,9 @@ const EnglishForDevs = () => {
                 </div>
                 <div className="min-w-0">
                   <p className="text-lg font-semibold text-foreground">Jaime Arriola</p>
-                  <p className="text-sm text-muted-foreground">Senior full-stack engineer and instructor</p>
+                  <p className="text-sm text-muted-foreground">
+                    Senior full-stack engineer and instructor at {englishForDevs.brandName}
+                  </p>
                 </div>
               </div>
               <ul className="mt-6 space-y-3 text-sm text-foreground/80">
@@ -987,8 +1001,9 @@ const EnglishForDevs = () => {
                 Standup, and a salary conversation.
               </p>
               <p className="text-base text-foreground/80 leading-relaxed">
-                English for Devs puts those two things in one room: the vocabulary of a working
-                engineer, practiced live, in a group of {englishForDevs.maxSeats}.
+                {englishForDevs.brandName} runs the {englishForDevs.programName} bootcamp in one
+                room: the vocabulary of a working engineer, practiced live, in a group of{" "}
+                {englishForDevs.maxSeats}.
               </p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-2 pt-2 text-sm">
                 <Link to="/about" className="text-primary underline underline-offset-4 hover:text-primary/80">
@@ -1011,7 +1026,7 @@ const EnglishForDevs = () => {
 
       <motion.section {...fadeUp} aria-labelledby="pricing-heading" className="border-t border-border">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <SectionHeading id="pricing-heading" eyebrow="Pricing" title={phase === "closed" ? "Enrollment for this cohort is closed" : `Standard or Plus. ${englishForDevs.maxSeats} seats.`}>
+          <SectionHeading id="pricing-heading" eyebrow={`${englishForDevs.brandName} · ${englishForDevs.programName}`} title={phase === "closed" ? "Enrollment for this cohort is closed" : `Standard or Plus. ${englishForDevs.maxSeats} seats.`}>
             <p>
               {phase === "closed"
                 ? `Next cohort starts ${englishForDevs.nextCohortStart}.`
@@ -1125,7 +1140,9 @@ const EnglishForDevs = () => {
 
       <motion.section {...fadeUp} aria-labelledby="faq-heading" className="border-t border-border">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <SectionHeading id="faq-heading" eyebrow="FAQ" title="Before you enroll" />
+          <SectionHeading id="faq-heading" eyebrow={englishForDevs.brandName} title="Before you enroll">
+            <p>Questions about the {englishForDevs.programName} bootcamp.</p>
+          </SectionHeading>
           <div className="max-w-3xl bg-card border border-border rounded-lg px-4 sm:px-6">
             <Accordion type="single" collapsible defaultValue="level">
               {faqs.map((item) => (
@@ -1159,7 +1176,8 @@ const EnglishForDevs = () => {
           <div className="relative overflow-hidden rounded-lg border border-primary/40 bg-card px-6 py-12 sm:px-12 text-center card-glow">
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" aria-hidden="true" />
             <div className="relative max-w-2xl mx-auto">
-              <p className="text-sm font-medium text-primary mb-3">{englishForDevs.programName}</p>
+              <p className="text-base font-semibold tracking-wide text-foreground">{englishForDevs.brandName}</p>
+              <p className="text-sm font-medium text-primary mb-3">{englishForDevs.programName} bootcamp</p>
               <h2 id="final-cta-heading" className="text-3xl sm:text-4xl font-semibold text-foreground">
                 {englishForDevs.headline}
               </h2>

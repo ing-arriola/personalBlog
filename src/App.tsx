@@ -14,6 +14,7 @@ import Contact from "./pages/Contact";
 import Resume from "./pages/Resume";
 import EnglishForDevs from "./pages/EnglishForDevs";
 import NotFound from "./pages/NotFound";
+import { englishForDevs } from "@/data/englishForDevs";
 
 const queryClient = new QueryClient();
 
@@ -38,7 +39,11 @@ const AppShell = () => {
           </Routes>
         </PageTransition>
       </main>
-      <Footer className={isEnglishForDevs ? "max-lg:mb-20" : undefined} />
+      <Footer
+        className={isEnglishForDevs ? "max-lg:mb-20" : undefined}
+        copyright={isEnglishForDevs ? englishForDevs.brandName : undefined}
+        note={isEnglishForDevs ? `${englishForDevs.programName} bootcamp` : undefined}
+      />
     </div>
   );
 };

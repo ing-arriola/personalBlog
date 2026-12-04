@@ -24,10 +24,13 @@
  *    level-check, enroll, enroll-plus, webinar, lead-magnet, and waitlist.
  */
 
-const whatsappMessage = "Hi Jaime, I want a seat in English for Devs.";
+const brandName = "SpeakingDevs";
+const programName = "English for Devs";
+const whatsappMessage = `Hi Jaime, I want a seat in the ${programName} bootcamp from ${brandName}.`;
 
 export const englishForDevs = {
-  programName: "English for Devs",
+  brandName,
+  programName,
   tagline: "Career acceleration and confidence in remote interviews",
   headline: "Unlock Your Technical English in 4 Weeks",
   subheadline:
