@@ -1,80 +1,8 @@
 import { motion } from "framer-motion";
-import { Calendar, MapPin, Briefcase, Code, Rocket, Users } from "lucide-react";
+import { Calendar, MapPin, Briefcase, Code, Rocket } from "lucide-react";
+import { experiences, profile, skillGroups } from "@/data/profile";
 
 const About = () => {
-  const experiences = [
-    {
-      title: "FullStack Developer",
-      company: "Rumbix",
-      period: "October 2025 - Present",
-      location: "Remote - US Company",
-      description: [
-        "Built and maintained scalable RESTful APIs with Python and Django",
-        "Developed UI components and integrated web applications with backend using Axios and Redux",
-        "Created unit tests for all new features (both backend and frontend)",
-        "Used AI CLI tools to accelerate development and improve code quality",
-      ],
-    },
-    {
-      title: "Frontend Developer (React/React Native)",
-      company: "DESIGNLI",
-      period: "January 2024 - July 2025",
-      location: "Remote - US Company",
-      description: [
-        "Conducted client demos showcasing new features and gathering feedback",
-        "Developed web applications using React 18, Vite, React Router, and modern design patterns",
-        "Built mobile applications for iOS and Android using React Native and TypeScript",
-        "Integrated third-party services including Google Maps, Stripe, Auth0, and Firebase",
-        "Deployed mobile apps to TestFlight, App Store, and Google Play Store",
-      ],
-    },
-    {
-      title: "Software Developer (React/NextJS)",
-      company: "Believe Solutions",
-      period: "November 2022 - August 2023",
-      location: "Remote - Bolivia Company",
-      description: [
-        "Fixed bugs and created new features using NextJS, React, and TypeScript",
-        "Built and maintained RESTful APIs with Python, Django, and NodeJS",
-        "Developed UI components using Tailwind CSS, Ant Design, Material UI, and SASS",
-        "Participated in Agile/Scrum development processes",
-        "Reviewed code and provided feedback to maintain high code quality",
-      ],
-    },
-    {
-      title: "Frontend Instructor",
-      company: "DEV.F",
-      period: "April 2022 - December 2022",
-      location: "Remote - Mexico Company",
-      description: [
-        "Taught modern frontend development with React and JavaScript",
-        "Mentored students in building real-world applications",
-        "Created educational content and code examples",
-      ],
-    },
-    {
-      title: "Frontend Developer",
-      company: "RAVN",
-      period: "June 2022 - October 2022",
-      location: "Remote - US Company",
-      description: [
-        "Develop UI components and screens using, ReactJS and Typescript",
-        "Override Ant Design styles with Styled Components to get custom components",
-        "Test components using Jest and React Testing Library",
-        "Test End to End flows in web applications using Cypress Framework ",
-        "Integrate web applications with backend using Apollo Client and GraphQL",
-      ],
-    }
-  ];
-
-  const skills = [
-    { category: "Frontend", items: ["React", "React Native", "NextJS", "TypeScript", "Tailwind CSS"] },
-    { category: "Backend", items: ["Python", "Django", "Node.js", "REST APIs", "GraphQL"] },
-    { category: "Mobile", items: ["React Native", "iOS", "Android", "Expo", "TestFlight"] },
-    { category: "Tools & AI", items: ["Git", "JIRA", "AI CLI Tools", "Figma", "Storybook"] },
-    { category: "Testing", items: ["Jest", "React Testing Library", "Cypress", "Unit Testing"] },
-    { category: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase"] },
-  ];
 
   return (
     <div className="min-h-screen pt-24 pb-12">
@@ -88,8 +16,11 @@ const About = () => {
           <h1 className="text-4xl md:text-6xl font-display font-bold mb-4">
             <span className="text-gradient">About Me</span>
           </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Fullstack developer passionate about building intuitive, scalable applications using modern technologies and AI-powered tools
+          <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            {profile.summary}
+          </p>
+          <p className="text-sm md:text-base text-muted-foreground mt-4">
+            {profile.location} · {profile.workMode}
           </p>
         </motion.div>
 
@@ -106,14 +37,14 @@ const About = () => {
             <p className="text-muted-foreground">Professional Experience</p>
           </div>
           <div className="bg-card border border-border rounded-lg p-6 text-center">
-            <Code className="w-10 h-10 text-primary mx-auto mb-3" />
-            <h3 className="text-2xl font-bold text-primary">12+</h3>
-            <p className="text-muted-foreground">Projects Completed</p>
+            <MapPin className="w-10 h-10 text-primary mx-auto mb-3" />
+            <h3 className="text-2xl font-bold text-primary">UTC-6</h3>
+            <p className="text-muted-foreground">San Salvador · overlaps US Central</p>
           </div>
           <div className="bg-card border border-border rounded-lg p-6 text-center">
-            <Users className="w-10 h-10 text-primary mx-auto mb-3" />
-            <h3 className="text-2xl font-bold text-primary">Multiple</h3>
-            <p className="text-muted-foreground">Happy Clients</p>
+            <Code className="w-10 h-10 text-primary mx-auto mb-3" />
+            <h3 className="text-2xl font-bold text-primary">RAG & LLMs</h3>
+            <p className="text-muted-foreground">Production AI features</p>
           </div>
         </motion.div>
 
@@ -129,7 +60,7 @@ const About = () => {
             Tech Stack
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skills.map((skillGroup, index) => (
+            {skillGroups.map((skillGroup, index) => (
               <motion.div
                 key={skillGroup.category}
                 initial={{ opacity: 0, y: 20 }}
@@ -186,10 +117,12 @@ const About = () => {
                         <Calendar className="w-4 h-4" />
                         {exp.period}
                       </div>
-                      <div className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4" />
-                        {exp.location}
-                      </div>
+                      {exp.location ? (
+                        <div className="flex items-center gap-1">
+                          <MapPin className="w-4 h-4" />
+                          {exp.location}
+                        </div>
+                      ) : null}
                     </div>
                   </div>
                   <ul className="space-y-2">

@@ -1,14 +1,10 @@
 # Jaime Arriola - Portfolio
 
-**Full-Stack Engineer | TypeScript, React, React Native, Python & AI**
+**Senior Full-Stack & AI Engineer**
 
-A product-minded engineer with 6+ years of experience building production-ready products. Open to full-time & contract roles · Remote-friendly.
+Senior Full-Stack & AI Engineer with 6+ years of experience building web and mobile products, working remotely with US-based companies. Ships production RAG pipelines and LLM features (OpenAI Realtime API, LangChain, pgvector) alongside React/Next.js and React Native front ends and Node.js/NestJS and Python/Django backends. Leads small teams, works directly with founders, and brings a technical teaching background in AI and software development.
 
-## About
-
-I help engineering teams ship faster by owning the full stack: from polished React interfaces to resilient Python backends, all the way to intelligent features powered by modern AI tooling.
-
-With 6+ years of experience and 5+ years working with US tech teams, I specialize in building scalable, maintainable applications that deliver measurable impact.
+San Salvador, El Salvador · Remote, UTC-6 (overlaps US Central).
 
 ## Tech Stack
 
@@ -89,8 +85,8 @@ src/
 ## Contact
 
 - **Email:** [arriola.dev@outlook.com](mailto:arriola.dev@outlook.com)
-- **GitHub:** [@jaime-arriola](https://github.com/jaime-arriola)
-- **LinkedIn:** [jaime-arriola](https://www.linkedin.com/in/jarriola-dev/)
+- **GitHub:** [ing-arriola](https://github.com/ing-arriola)
+- **LinkedIn:** [jarriola-dev](https://www.linkedin.com/in/jarriola-dev/)
 
 ## License
 
