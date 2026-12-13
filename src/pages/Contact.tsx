@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Clock, Shield, Send, CheckCircle } from "lucide-react";
+import { Clock, Shield, Send, CheckCircle, MapPin } from "lucide-react";
+import { profile } from "@/data/profile";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -87,6 +88,13 @@ const Contact = () => {
             </p>
 
             <div className="space-y-4 pt-4">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-foreground/60 mt-0.5 flex-shrink-0" />
+                <p className="text-sm text-foreground/70">
+                  {profile.location} · {profile.workMode}
+                </p>
+              </div>
+
               <div className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-foreground/60 mt-0.5 flex-shrink-0" />
                 <p className="text-sm text-foreground/70">

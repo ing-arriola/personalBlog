@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Download, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { profile, skillGroups } from "@/data/profile";
 
 const Resume = () => {
   return (
@@ -21,13 +22,13 @@ const Resume = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button size="lg" className="gap-2" onClick={() => {
-              window.open("https://docs.google.com/document/d/1AX8YQipVsqjfx-GTTIwwNrRKzRqvzcJ4JU6pbuEWpJA/edit?usp=sharing", "_blank");
+              window.open(profile.resumeUrl, "_blank");
             }}>
               <Download className="w-5 h-5" />
               Download Resume
             </Button>
             <Button size="lg" className="gap-2" onClick={() => {
-              window.open("https://www.linkedin.com/in/jarriola-dev/", "_blank");
+              window.open(profile.linkedin, "_blank");
             }}>
               <Linkedin className="w-5 h-5" />
               LinkedIn Profile
@@ -46,15 +47,17 @@ const Resume = () => {
             <div className="text-center mb-8">
               <h2 className="text-3xl font-display font-bold mb-2">JAIME ARRIOLA</h2>
               <p className="text-lg text-primary font-semibold mb-4">
-                Fullstack Developer | React • Python • React Native • NextJS
+                {profile.title}
               </p>
-              <div className="flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">
-                <span>San Salvador, El Salvador</span>
+              <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                <span>{profile.location}</span>
                 <span>•</span>
-                <span>+503 7237 1252</span>
+                <span>{profile.workMode}</span>
                 <span>•</span>
-                <a href="mailto:arriola.dev@outlook.com" className="hover:text-primary">
-                  arriola.dev@outlook.com
+                <span>{profile.phone}</span>
+                <span>•</span>
+                <a href={`mailto:${profile.email}`} className="hover:text-primary">
+                  {profile.email}
                 </a>
               </div>
             </div>
@@ -65,10 +68,8 @@ const Resume = () => {
                 <h3 className="text-xl font-display font-bold mb-3 pb-2 border-b border-border">
                   Professional Summary
                 </h3>
-                <p className="text-muted-foreground">
-                  Experienced Fullstack Developer with 3+ years of expertise in building scalable web and mobile applications. 
-                  Proficient in React, React Native, Python, Django, and modern development tools. Passionate about leveraging 
-                  AI-powered tools to accelerate development and deliver high-quality solutions.
+                <p className="text-muted-foreground leading-relaxed">
+                  {profile.summary}
                 </p>
               </div>
 
@@ -77,27 +78,21 @@ const Resume = () => {
                 <h3 className="text-xl font-display font-bold mb-3 pb-2 border-b border-border">
                   Key Skills
                 </h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {[
-                    "React / React Native",
-                    "Python / Django",
-                    "TypeScript",
-                    "NextJS",
-                    "Node.js",
-                    "PostgreSQL / MongoDB",
-                    "REST APIs / GraphQL",
-                    "Git / GitHub",
-                    "AI Development Tools",
-                    "Agile / Scrum",
-                    "Testing (Jest, Cypress)",
-                    "Cloud Deployment",
-                  ].map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-2 bg-secondary rounded text-sm text-center"
-                    >
-                      {skill}
-                    </span>
+                <div className="space-y-4">
+                  {skillGroups.map((group) => (
+                    <div key={group.category}>
+                      <h4 className="text-sm font-semibold text-foreground mb-2">{group.category}</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {group.items.map((skill) => (
+                          <span
+                            key={skill}
+                            className="px-3 py-1 bg-secondary rounded text-sm"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -105,7 +100,7 @@ const Resume = () => {
               {/* Note */}
               <div className="text-center p-6 bg-muted/50 rounded-lg">
                 <p className="text-muted-foreground">
-                  For complete work experience, education, and project details, please download the full resume above.
+                  Education, certifications, volunteering, and earlier roles are in the downloadable resume above. Dev roles are also listed on the About page.
                 </p>
               </div>
             </div>

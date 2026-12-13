@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import { profile } from "@/data/profile";
 
 const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -43,7 +44,7 @@ const Navigation = () => {
                 Jaime Arriola
               </span>
               <span className="text-xs text-muted-foreground">
-                Full-Stack · TS · React · Python · AI
+                {profile.title}
               </span>
             </div>
           </NavLink>
@@ -130,7 +131,7 @@ const Navigation = () => {
                         className="w-full gap-2 bg-primary hover:bg-primary/90"
                       >
                         <Download className="w-5 h-5" />
-                        Download Resume
+                        Resume
                       </Button>
                     </NavLink>
                   </div>

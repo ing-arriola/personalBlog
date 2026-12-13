@@ -4,6 +4,7 @@ import { Play, Mail, Code2, Brain } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import CodeHighlight from "@/components/CodeHighlight";
+import { profile } from "@/data/profile";
 
 const Home = () => {
   const heroRef = useRef(null);
@@ -34,13 +35,16 @@ const Home = () => {
 
             {/* US Tech Teams Badge */}
             <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-primary/10 border border-primary/30 rounded-full w-full sm:w-auto">
-              <span className="text-xs sm:text-sm text-foreground break-words">5+ Years Experience with US Tech Teams</span>
+              <span className="text-xs sm:text-sm text-foreground break-words">6+ years working remotely with US-based companies</span>
+            </div>
+
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-primary/10 border border-primary/30 rounded-full w-full sm:w-auto">
+              <span className="text-xs sm:text-sm text-foreground break-words">{profile.location} · {profile.workMode}</span>
             </div>
 
             {/* Headline */}
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-foreground">
-              A product-minded engineer with 6+ years of experience building production-ready products with{" "}
-              <span className="text-cyan-400">TypeScript</span>,{" "}
+              {profile.title} with 6+ years of experience building web and mobile products with{" "}
               <span className="text-cyan-400">React</span>,{" "}
               <span className="text-cyan-400">React Native</span>,{" "}
               <span className="text-cyan-400">Python</span>{" "}
@@ -49,7 +53,7 @@ const Home = () => {
             
             {/* Description */}
             <p className="text-base sm:text-lg text-foreground/90 leading-relaxed">
-              I help engineering teams ship faster by owning the full stack: from polished React interfaces to resilient Python backends, all the way to intelligent features powered by modern AI tooling.
+              Ships production RAG pipelines and LLM features (OpenAI Realtime API, LangChain, pgvector) alongside React/Next.js and React Native front ends and Node.js/NestJS and Python/Django backends. Leads small teams, works directly with founders, and brings a technical teaching background in AI and software development.
             </p>
 
             {/* Call to Action Buttons */}
@@ -103,7 +107,7 @@ const Home = () => {
               <div className="px-4 sm:px-6 pb-4 sm:pb-6">
                 <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 bg-primary/10 border border-primary/20 rounded-full">
                   <span className="text-[10px] sm:text-xs font-semibold text-primary">Jaime Arriola</span>
-                  <span className="text-[10px] sm:text-xs text-foreground/60">Shipping user-facing value since 2019</span>
+                  <span className="text-[10px] sm:text-xs text-foreground/60">6+ years building web and mobile products</span>
                 </div>
               </div>
 
@@ -131,7 +135,7 @@ const Home = () => {
                   className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 glass rounded-lg cursor-pointer"
                 >
                   <span className="text-xs sm:text-sm text-foreground">🐍</span>
-                  <span className="text-xs sm:text-sm text-foreground">Python · NodeJS</span>
+                  <span className="text-xs sm:text-sm text-foreground">Python · Django · Node.js · NestJS</span>
                 </motion.div>
                 <motion.div
                   whileHover={{ y: -4, scale: 1.02 }}
@@ -139,7 +143,7 @@ const Home = () => {
                   className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 glass rounded-lg cursor-pointer"
                 >
                   <Brain className="w-3 h-3 sm:w-4 sm:h-4 text-foreground/70" />
-                  <span className="text-xs sm:text-sm text-foreground">AI · LLMs · CLI Tools</span>
+                  <span className="text-xs sm:text-sm text-foreground">RAG · LLMs · LangChain</span>
                 </motion.div>
               </div>
             </motion.div>

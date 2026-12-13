@@ -33,7 +33,7 @@ export const projects: Project[] = [
     id: 2,
     name: "ONG Website",
     description:
-      "React Front End App with an Contentful backend which was made for free in order to help to the NGO Red de jovenes para el futuro",
+      "React Front End App with a Contentful backend which was made for free to help the NGO Red de Jóvenes del Futuro",
     techs: ["React", "Gatsby", "Contentful", "GraphQL"],
     link: "https://rdjfuturo.netlify.app/",
     repository: "https://github.com/ing-arriola/gatsbyOng",
@@ -79,7 +79,7 @@ export const projects: Project[] = [
     id: 7,
     name: "Rick&Morty App",
     description:
-      "This is a Front-end App which uses the Rick&Morty API to show and manage your favorites characters of the show",
+      "This is a Front-end App which uses the Rick&Morty API to show and manage your favorite characters of the show",
     techs: ["NextJS", "React", "Typescript", "NextUI"],
     link: "https://jarriola-rickmorty.vercel.app",
     repository: "https://github.com/ing-arriola/rick-MortyApp",
