@@ -27,34 +27,20 @@ const Home = () => {
             transition={{ duration: 0.6 }}
             className="space-y-6 min-w-0"
           >
-            {/* Availability Badge */}
-            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-green-500/20 border border-green-500/30 rounded-full w-full sm:w-auto">
-              <div className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0" />
-              <span className="text-xs sm:text-sm text-foreground break-words">Open to full-time & contract roles · Remote-friendly</span>
+            <div className="space-y-3">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] text-foreground">
+                {profile.name}
+              </h1>
+              <p className="text-xl sm:text-2xl font-medium text-primary">
+                {profile.title}
+              </p>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-md">
+                Shipping production RAG pipelines and LLM features, from backend and AWS cloud to mobile.
+              </p>
+              <div className="inline-flex items-center px-3 py-1 bg-primary/10 border border-primary/30 rounded-full">
+                <span className="text-xs sm:text-sm text-foreground/80">6+ years · Remote, UTC-6</span>
+              </div>
             </div>
-
-            {/* US Tech Teams Badge */}
-            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-primary/10 border border-primary/30 rounded-full w-full sm:w-auto">
-              <span className="text-xs sm:text-sm text-foreground break-words">6+ years working remotely with US-based companies</span>
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-primary/10 border border-primary/30 rounded-full w-full sm:w-auto">
-              <span className="text-xs sm:text-sm text-foreground break-words">{profile.location} · {profile.workMode}</span>
-            </div>
-
-            {/* Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-foreground">
-              {profile.title} with 6+ years of experience building web and mobile products with{" "}
-              <span className="text-cyan-400">React</span>,{" "}
-              <span className="text-cyan-400">React Native</span>,{" "}
-              <span className="text-cyan-400">Python</span>{" "}
-              <span className="text-cyan-400">& AI</span>
-            </h1>
-            
-            {/* Description */}
-            <p className="text-base sm:text-lg text-foreground/90 leading-relaxed">
-              Ships production RAG pipelines and LLM features (OpenAI Realtime API, LangChain, pgvector) alongside React/Next.js and React Native front ends and Node.js/NestJS and Python/Django backends. Leads small teams, works directly with founders, and brings a technical teaching background in AI and software development.
-            </p>
 
             {/* Call to Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
