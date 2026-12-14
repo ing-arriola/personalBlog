@@ -1,4 +1,4 @@
-import { docsChat, redJovenes } from "@/assets/projects";
+import { docsChat, northstar, redJovenes, ritual } from "@/assets/projects";
 
 export interface Project {
   id: number;
@@ -32,6 +32,42 @@ export const projects: Project[] = [
   },
   {
     id: 2,
+    name: "Northstar",
+    description:
+      "Multi-tenant SaaS analytics for a subscription business. The Helio demo workspace shows MRR, customers, tickets, and activity, with optional GitHub sign-in.",
+    techs: [
+      "Next.js",
+      "TypeScript",
+      "Auth.js",
+      "Drizzle",
+      "Neon",
+      "Netlify",
+      "GitHub Actions",
+    ],
+    link: "https://northstar-saas.netlify.app",
+    repository: "https://github.com/ing-arriola/saas-dashboard",
+    image: northstar,
+  },
+  {
+    id: 3,
+    name: "Ritual",
+    description:
+      "Minimalist habit tracker for iOS, Android, and the web. Keep streaks and stats, or open a one-tap demo.",
+    techs: [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Neon",
+      "Render",
+    ],
+    link: "https://habit-tracker-jarriola.netlify.app",
+    repository: "https://github.com/ing-arriola/habit-tracker-mobile",
+    image: ritual,
+  },
+  {
+    id: 4,
     name: "ONG Website",
     description:
       "React Front End App with a Contentful backend which was made for free to help the NGO Red de Jóvenes del Futuro",
