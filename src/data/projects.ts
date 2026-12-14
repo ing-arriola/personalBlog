@@ -60,7 +60,7 @@ export const projects: Project[] = [
       "FastAPI",
       "PostgreSQL",
       "Neon",
-      "Render",
+      "Vercel",
     ],
     link: "https://habit-tracker-jarriola.netlify.app",
     repository: "https://github.com/ing-arriola/habit-tracker-mobile",
