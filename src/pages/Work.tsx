@@ -6,51 +6,49 @@ const Work = () => {
   return (
     <div className="min-h-screen pt-20 pb-16">
       <div className="container mx-auto px-6 lg:px-8">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-12"
+          className="mb-12 max-w-6xl mx-auto"
         >
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-2">
-                Selected work
-              </h1>
-              <p className="text-base text-foreground/70">
-                A few projects that showcase end-to-end ownership and impact.
-              </p>
-            </div>
-          </div>
+          <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-2">
+            Selected work
+          </h1>
+          <p className="text-base text-foreground/70">
+            A few projects that showcase end-to-end ownership and impact.
+          </p>
         </motion.div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <div className="flex flex-col gap-6 mb-16 max-w-6xl mx-auto">
           {projects.map((project, index) => (
-            <motion.div
+            <motion.article
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all duration-300 flex flex-col"
+              className="bg-card border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all duration-300 grid grid-cols-1 lg:grid-cols-2"
             >
-              {/* Project Image */}
-              <div className="relative w-full h-48 overflow-hidden bg-secondary/20">
+              <div className="relative aspect-[1000/495] lg:aspect-auto bg-secondary/20">
                 <motion.img
                   src={project.image}
                   alt={project.name}
-                  className="w-[80%] h-full object-cover mx-auto"
-                  whileHover={{ scale: 1.05 }}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  whileHover={{ scale: 1.04 }}
                   transition={{ duration: 0.3 }}
                 />
               </div>
 
-              {/* Project Content */}
-              <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-xl font-semibold text-foreground mb-2">
+              <div className="p-6 md:p-8 flex flex-col">
+                {index === 0 && (
+                  <span className="self-start mb-3 px-2.5 py-1 bg-primary/10 text-primary text-[11px] font-medium uppercase tracking-wide rounded">
+                    Featured
+                  </span>
+                )}
+
+                <h3 className="text-xl font-semibold text-foreground mb-3">
                   {project.name}
                 </h3>
-                
+
                 <div className="flex flex-wrap gap-2 mb-3">
                   {project.techs.map((tech) => (
                     <span
@@ -87,7 +85,7 @@ const Work = () => {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

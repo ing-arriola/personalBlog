@@ -1,12 +1,4 @@
-import {
-  githubFinder,
-  redJovenes,
-  natours,
-  socialLanding,
-  restaurant,
-  guessNumber,
-  rickMorty,
-} from "@/assets/projects";
+import { docsChat, redJovenes } from "@/assets/projects";
 
 export interface Project {
   id: number;
@@ -21,13 +13,22 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 1,
-    name: "Github Finder",
+    name: "Docs Chat — RAG Assistant",
     description:
-      "This is a Front-end App which uses the Github API in order to get public data from github profiles",
-    techs: ["HTML-CSS", "React", "Hooks", "Rest API"],
-    link: "https://githubfinderjarriola.netlify.app/",
-    repository: "https://github.com/ing-arriola/githubFinder",
-    image: githubFinder,
+      "Chat with your documents: upload PDFs and get streamed answers with citations back to the source passages.",
+    techs: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "LangChain",
+      "Groq (Llama 3.3)",
+      "pgvector",
+      "Neon",
+      "Hugging Face",
+    ],
+    link: "https://docs-chat-rag.netlify.app",
+    repository: "https://github.com/ing-arriola/docs-chat-rag",
+    image: docsChat,
   },
   {
     id: 2,
@@ -39,51 +40,4 @@ export const projects: Project[] = [
     repository: "https://github.com/ing-arriola/gatsbyOng",
     image: redJovenes,
   },
-  {
-    id: 3,
-    name: "Natours",
-    description: "Landing page for a travel agency",
-    techs: ["HTML", "CSS", "SASS"],
-    link: "https://ing-arriola.github.io/ToursWebPage/",
-    repository: "https://github.com/ing-arriola/ToursWebPage",
-    image: natours,
-  },
-  {
-    id: 4,
-    name: "Social Page",
-    description: "Landing page for a social page",
-    techs: ["React", "React-Bootstrap"],
-    link: "https://landing-social.netlify.app/",
-    repository: "https://github.com/ing-arriola/looplab",
-    image: socialLanding,
-  },
-  {
-    id: 5,
-    name: "Restaurant JS",
-    description: "Website for a restaurant",
-    techs: ["React", "React-Bootstrap"],
-    link: "https://reactjs-restaurant.netlify.app/",
-    repository: "https://github.com/ing-arriola/company-site",
-    image: restaurant,
-  },
-  {
-    id: 6,
-    name: "Guess the number",
-    description: "React Native game application",
-    techs: ["React Native"],
-    link: "https://www.youtube.com/watch?v=92NVVz6_ikg&t=1s",
-    repository: "https://github.com/ing-arriola/rn-guess-number",
-    image: guessNumber,
-  },
-  {
-    id: 7,
-    name: "Rick&Morty App",
-    description:
-      "This is a Front-end App which uses the Rick&Morty API to show and manage your favorite characters of the show",
-    techs: ["NextJS", "React", "Typescript", "NextUI"],
-    link: "https://jarriola-rickmorty.vercel.app",
-    repository: "https://github.com/ing-arriola/rick-MortyApp",
-    image: rickMorty,
-  },
 ];
-
